@@ -16,10 +16,7 @@ export class RequestRepository {
   }
 
   async findByCollectionId(collectionId: string): Promise<HttpRequest[]> {
-    const rows = await db
-      .select()
-      .from(requests)
-      .where(eq(requests.collectionId, collectionId))
+    const rows = await db.select().from(requests).where(eq(requests.collectionId, collectionId))
     return rows.map(this.mapToHttpRequest)
   }
 

@@ -1,10 +1,7 @@
 import type { HttpRequest, HttpResponse, Environment } from '@/shared/types'
 
 export class HttpClientService {
-  async sendRequest(
-    request: HttpRequest,
-    activeEnvironment?: Environment
-  ): Promise<HttpResponse> {
+  async sendRequest(request: HttpRequest, activeEnvironment?: Environment): Promise<HttpResponse> {
     const startTime = performance.now()
 
     const url = this.interpolateVariables(request.url, activeEnvironment)
