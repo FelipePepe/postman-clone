@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "types": ["node"]
+  },
+  "include": [
+    "electron.vite.config.*",
+    "drizzle.config.*",
+    "eslint.config.*",
+    "tailwind.config.*",
+    "postcss.config.*"
+  ]
+}
