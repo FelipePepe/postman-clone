@@ -4,7 +4,13 @@ import { resolve } from 'path'
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()],
+    plugins: [externalizeDepsPlugin({ exclude: [] })],
+    build: {
+      outDir: 'dist/main',
+      rollupOptions: {
+        external: ['better-sqlite3']
+      }
+    },
     resolve: {
       alias: {
         '@/main': resolve(__dirname, 'src/main'),
@@ -14,6 +20,9 @@ export default defineConfig({
   },
   preload: {
     plugins: [externalizeDepsPlugin()],
+    build: {
+      outDir: 'dist/preload'
+    },
     resolve: {
       alias: {
         '@/preload': resolve(__dirname, 'src/preload'),
@@ -22,6 +31,9 @@ export default defineConfig({
     }
   },
   renderer: {
+    build: {
+      outDir: 'dist/renderer'
+    },
     resolve: {
       alias: {
         '@/renderer': resolve(__dirname, 'src/renderer'),

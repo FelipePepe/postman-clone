@@ -1,4 +1,4 @@
-import { db } from '../db/client'
+import { getDb } from '../db/client'
 import { collections, requests } from '../db/schema'
 import { eq } from 'drizzle-orm'
 import type { HttpRequest, Collection } from '@/shared/types'
@@ -6,21 +6,25 @@ import { randomUUID } from 'crypto'
 
 export class RequestRepository {
   async findAll(): Promise<HttpRequest[]> {
+    const db = getDb()
     const rows = await db.select().from(requests)
     return rows.map(this.mapToHttpRequest)
   }
 
   async findById(id: string): Promise<HttpRequest | undefined> {
+    const db = getDb()
     const [row] = await db.select().from(requests).where(eq(requests.id, id))
     return row ? this.mapToHttpRequest(row) : undefined
   }
 
   async findByCollectionId(collectionId: string): Promise<HttpRequest[]> {
+    const db = getDb()
     const rows = await db.select().from(requests).where(eq(requests.collectionId, collectionId))
     return rows.map(this.mapToHttpRequest)
   }
 
   async create(data: Omit<HttpRequest, 'id' | 'createdAt' | 'updatedAt'>): Promise<HttpRequest> {
+    const db = getDb()
     const id = randomUUID()
     const now = new Date()
 
@@ -48,6 +52,7 @@ export class RequestRepository {
     id: string,
     data: Partial<Omit<HttpRequest, 'id' | 'createdAt' | 'updatedAt'>>
   ): Promise<HttpRequest | undefined> {
+    const db = getDb()
     const [row] = await db
       .update(requests)
       .set({
@@ -68,6 +73,7 @@ export class RequestRepository {
   }
 
   async delete(id: string): Promise<void> {
+    const db = getDb()
     await db.delete(requests).where(eq(requests.id, id))
   }
 
@@ -90,16 +96,19 @@ export class RequestRepository {
 
 export class CollectionRepository {
   async findAll(): Promise<Collection[]> {
+    const db = getDb()
     const rows = await db.select().from(collections)
     return rows.map(this.mapToCollection)
   }
 
   async findById(id: string): Promise<Collection | undefined> {
+    const db = getDb()
     const [row] = await db.select().from(collections).where(eq(collections.id, id))
     return row ? this.mapToCollection(row) : undefined
   }
 
   async create(data: Omit<Collection, 'id' | 'createdAt' | 'updatedAt'>): Promise<Collection> {
+    const db = getDb()
     const id = randomUUID()
     const now = new Date()
 
@@ -120,6 +129,7 @@ export class CollectionRepository {
     id: string,
     data: Partial<Omit<Collection, 'id' | 'createdAt' | 'updatedAt'>>
   ): Promise<Collection | undefined> {
+    const db = getDb()
     const [row] = await db
       .update(collections)
       .set({
@@ -133,6 +143,7 @@ export class CollectionRepository {
   }
 
   async delete(id: string): Promise<void> {
+    const db = getDb()
     await db.delete(collections).where(eq(collections.id, id))
   }
 
