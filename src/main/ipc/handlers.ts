@@ -9,11 +9,7 @@ const httpClient = new HttpClientService()
 
 export function registerIpcHandlers() {
   ipcMain.handle('http:send', async (_event, request: HttpRequest) => {
-    try {
-      return await httpClient.sendRequest(request)
-    } catch (error) {
-      throw error
-    }
+    return await httpClient.sendRequest(request)
   })
 
   ipcMain.handle('requests:findAll', async () => {

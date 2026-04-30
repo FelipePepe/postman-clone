@@ -18,7 +18,7 @@ interface CollectionState {
 }
 
 export const useCollectionStore = create<CollectionState>()(
-  immer((set, get) => ({
+  immer(set => ({
     collections: [],
     requests: [],
     selectedCollectionId: null,

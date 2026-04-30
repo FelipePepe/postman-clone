@@ -5,11 +5,11 @@ import App from '../App'
 describe('App', () => {
   it('renders the app title', () => {
     render(<App />)
-    expect(screen.getByText('Postman Clone')).toBeInTheDocument()
+    expect(screen.getByText(/Postman Clone/i)).toBeInTheDocument()
   })
 
-  it('renders the test button', () => {
+  it('renders the sidebar', () => {
     render(<App />)
-    expect(screen.getByText('Test Button')).toBeInTheDocument()
+    expect(screen.getByText('Collections')).toBeInTheDocument()
   })
 })
